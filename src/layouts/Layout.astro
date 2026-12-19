@@ -1,0 +1,143 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/source-serif-4';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+
+import { content, type Lang } from '../content';
+import { site } from '../config';
+import { asset, pageUrl } from '../lib/paths';
+import { signature } from '../lib/signature';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = content[lang];
+const other: Lang = lang === 'de' ? 'en' : 'de';
+const year = new Date().getFullYear();
+
+const siteOrigin = Astro.site ?? new URL('https://example.github.io');
+const canonical = new URL(pageUrl(lang), siteOrigin).href;
+const alternate = (l: Lang) => new URL(pageUrl(l), siteOrigin).href;
+const ogImage = new URL(asset('img/og-image.jpg'), siteOrigin).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  jobTitle: t.hero.title,
+  url: canonical,
+  image: new URL(asset('img/ahmed-640.jpg'), siteOrigin).href,
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Technische Universität Berlin' },
+  knowsLanguage: ['ar', 'de', 'en', 'fr'],
+  sameAs: site.links.map((l) => l.href),
+};
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.meta.title}</title>
+    <meta name="description" content={t.meta.description} />
+    <meta name="author" content={site.name} />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f6f1e8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121615" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="de" href={alternate('de')} />
+    <link rel="alternate" hreflang="en" href={alternate('en')} />
+    <link rel="alternate" hreflang="x-default" href={alternate('de')} />
+    <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={t.meta.title} />
+    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content={lang === 'de' ? 'de_DE' : 'en_GB'} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t.ui.skip}</a>
+
+    <header class="site-header" data-header>
+      <div class="container header-inner">
+        <a class="brand" href={pageUrl(lang)} aria-label={site.name}>
+          <svg
+            class="brand-signature"
+            viewBox={`0 0 ${signature.width} ${signature.height}`}
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d={signature.d} fill="currentColor" stroke="currentColor" stroke-width="14" stroke-linejoin="round" />
+          </svg>
+        </a>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          data-nav-toggle
+        >
+          <span class="visually-hidden">{t.ui.menu}</span>
+          <span class="nav-toggle-bars" aria-hidden="true"></span>
+        </button>
+
+        <nav id="site-nav" class="site-nav" aria-label={t.ui.menu} data-nav>
+          <ul>
+            {t.nav.map((n) => (
+              <li><a href={`#${n.id}`}>{n.label}</a></li>
+            ))}
+          </ul>
+          <a class="lang-switch" href={pageUrl(other)} hreflang={other} lang={other}>
+            <span aria-hidden="true">{t.ui.langSwitchShort}</span>
+            <span class="visually-hidden">{t.ui.langSwitch}</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© {year} {site.name}</p>
+        <p class="footer-note">{t.footer.note}</p>
+        <a class="lang-switch footer-lang" href={pageUrl(other)} hreflang={other} lang={other}>
+          {t.ui.langSwitch}
+        </a>
+      </div>
+    </footer>
+
+    <dialog class="lightbox" data-lightbox-dialog aria-label={t.ui.enlarge}>
+      <div class="lightbox-inner">
+        <button class="lb-btn lb-close" type="button" data-lb-close aria-label={t.ui.close}>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m6.4 5 5.6 5.6L17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4Z" fill="currentColor"/></svg>
+        </button>
+        <button class="lb-btn lb-prev" type="button" data-lb-prev aria-label={t.ui.prev}>
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12Z" fill="currentColor"/></svg>
+        </button>
+        <figure class="lb-figure">
+          <img data-lb-img alt="" />
+          <figcaption data-lb-caption></figcaption>
+        </figure>
+        <button class="lb-btn lb-next" type="button" data-lb-next aria-label={t.ui.next}>
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8.6 5.4 10 4l8 8-8 8-1.4-1.4 6.6-6.6Z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </dialog>
+
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>

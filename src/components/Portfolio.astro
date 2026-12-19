@@ -1,0 +1,348 @@
+---
+import Contours from './Contours.astro';
+import Strata from './Strata.astro';
+import Fig from './Fig.astro';
+import { content, type Lang } from '../content';
+import { site } from '../config';
+import { asset } from '../lib/paths';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = content[lang];
+const cvFile = site.cv[lang] || site.cv.de;
+const cvHref = asset(cvFile);
+const cvFallback = !site.cv[lang];
+const fig = t.ui.figure;
+const num = (n: number) => String(n).padStart(2, '0');
+---
+
+<!-- ================= HERO ================= -->
+<section class="hero" aria-labelledby="hero-name">
+  <Contours
+    class="hero-contours"
+    seed={20270331}
+    width={1400}
+    height={760}
+    summits={[
+      { x: 1060, y: 330, rings: 22, step: 26, start: 22, stretch: 1.3 },
+      { x: 120, y: 760, rings: 12, step: 30, start: 40, stretch: 1.6 },
+    ]}
+  />
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <p class="eyebrow">{t.hero.eyebrow}</p>
+      <h1 id="hero-name">{site.name}</h1>
+      <p class="hero-title">{t.hero.title}</p>
+      <p class="hero-lead">{t.hero.lead}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#bachelorarbeit">{t.hero.ctaProjects}</a>
+        <a class="btn btn-ghost" href="#kontakt">{t.hero.ctaContact}</a>
+        {site.showCv && (
+          <a class="btn btn-ghost" href={cvHref} download={cvFile} type="application/pdf">
+            {cvFallback ? t.ui.cvGermanHero : t.hero.cv}
+          </a>
+        )}
+      </div>
+      <ul class="hero-facts">
+        {t.hero.facts.map((f) => <li>{f}</li>)}
+      </ul>
+    </div>
+
+    <div class="hero-photo">
+      <div class="photo-frame">
+        <picture>
+          <source
+            type="image/webp"
+            srcset={`${asset('img/ahmed-320.webp')} 320w, ${asset('img/ahmed-640.webp')} 640w`}
+            sizes="(max-width: 720px) 220px, 320px"
+          />
+          <img src={asset('img/ahmed-640.jpg')} alt={t.hero.photoAlt} width="640" height="640" fetchpriority="high" />
+        </picture>
+      </div>
+      <p class="photo-coords" aria-hidden="true">52.51° N · 13.32° E</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROFIL ================= -->
+<section id="profil" class="section" aria-labelledby="profil-h">
+  <div class="container">
+    <p class="section-label"><span>{num(1)}</span>{t.profile.label}</p>
+    <div class="profile-grid">
+      <div>
+        <h2 id="profil-h">{t.profile.heading}</h2>
+        {t.profile.text.map((p) => <p class="prose">{p}</p>)}
+      </div>
+      <ul class="focus-list">
+        {t.profile.focus.map((f, i) => (
+          <li class={`focus focus-${i + 1}`}>
+            <h3>{f.title}</h3>
+            <p>{f.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<Strata />
+
+<!-- ================= BACHELORARBEIT ================= -->
+<section id="bachelorarbeit" class="section featured" aria-labelledby="thesis-h">
+  <div class="container">
+    <p class="section-label"><span>{num(2)}</span>{t.thesis.label}</p>
+    <h2 id="thesis-h" class="thesis-title">{t.thesis.heading}</h2>
+    <ul class="meta">
+      {t.thesis.meta.map((m) => <li>{m}</li>)}
+    </ul>
+    <p class="prose lead">{t.thesis.intro}</p>
+
+    <dl class="stats">
+      {t.thesis.stats.map((s) => (
+        <div class="stat">
+          <dt>{s.label}</dt>
+          <dd>{s.value}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <div class="thesis-grid">
+      <div>
+        <h3 class="sub-h">{t.thesis.stepsHeading}</h3>
+        <ol class="steps">
+          {t.thesis.steps.map((s, i) => (
+            <li class="step">
+              <span class="step-no" aria-hidden="true">{i + 1}</span>
+              <div>
+                <h4>{s.title}</h4>
+                <p>{s.text}</p>
+                <ul class="tags">
+                  {s.tools.map((tool) => <li>{tool}</li>)}
+                </ul>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <aside class="params" aria-labelledby="params-h">
+        <h3 id="params-h" class="sub-h">{t.thesis.paramsHeading}</h3>
+        <dl>
+          {t.thesis.params.map(([k, v]) => (
+            <div>
+              <dt>{k}</dt>
+              <dd>{v}</dd>
+            </div>
+          ))}
+        </dl>
+      </aside>
+    </div>
+
+    <h3 class="sub-h figures-h">{t.thesis.figuresHeading}</h3>
+    <div class="fig-grid thesis-figs">
+      {t.thesis.figures.map((f, i) => (
+        <Fig fig={f} group="thesis" number={`${fig} ${i + 1}`} enlarge={t.ui.enlarge} class={`tf-${i + 1}`} />
+      ))}
+    </div>
+  </div>
+</section>
+
+<Strata flip />
+
+<!-- ================= BAUGRUND ================= -->
+<section id="erkundung" class="section" aria-labelledby="site-h">
+  <div class="container">
+    <p class="section-label"><span>{num(3)}</span>{t.site.label}</p>
+    <h2 id="site-h">{t.site.heading}</h2>
+    <ul class="meta">
+      {t.site.meta.map((m) => <li>{m}</li>)}
+    </ul>
+    <p class="prose lead">{t.site.intro}</p>
+
+    <div class="groups">
+      {t.site.groups.map((g) => (
+        <div class="group">
+          <h3>{g.title}</h3>
+          <ul>
+            {g.items.map((it) => <li>{it}</li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <div class="fig-grid site-figs">
+      {t.site.figures.map((f, i) => (
+        <Fig fig={f} group="site" number={`${fig} ${t.thesis.figures.length + i + 1}`} enlarge={t.ui.enlarge} class={`sf-${i + 1}`} />
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ================= KARTIERUNG ================= -->
+<section id="kartierung" class="section section-alt" aria-labelledby="maps-h">
+  <Contours
+    class="section-contours"
+    seed={4661}
+    width={1400}
+    height={900}
+    summits={[{ x: 1250, y: 120, rings: 16, step: 34, start: 30, stretch: 1.4 }]}
+  />
+  <div class="container">
+    <p class="section-label"><span>{num(4)}</span>{t.maps.label}</p>
+    <h2 id="maps-h">{t.maps.heading}</h2>
+    <p class="prose lead">{t.maps.intro}</p>
+
+    <ul class="maps">
+      {t.maps.entries.map((m) => (
+        <li class="map-card">
+          <Fig fig={m.figure} group="maps" enlarge={t.ui.enlarge} class="map-fig" />
+          <div class="map-body">
+            <h3>{m.title}</h3>
+            <p class="map-meta">
+              <span>{m.region}</span>
+              <span>{m.year}</span>
+              <span>{m.scale}</span>
+            </p>
+            <p>{m.text}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<!-- ================= LABOR ================= -->
+<section id="labor" class="section" aria-labelledby="lab-h">
+  <div class="container">
+    <p class="section-label"><span>{num(5)}</span>{t.lab.label}</p>
+    <h2 id="lab-h">{t.lab.heading}</h2>
+    <ul class="lab">
+      {t.lab.items.map((it, i) => (
+        <li class="lab-card">
+          <span class="lab-icon" aria-hidden="true">
+            {i === 0 ? (
+              <svg viewBox="0 0 48 48" width="44" height="44">
+                <rect x="6" y="30" width="36" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2" />
+                <path d="M10 36h28" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 3" />
+                <path d="M24 4v30" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+                <circle cx="24" cy="6" r="3" fill="currentColor" />
+                <path d="M30 12c3 2 3 6 0 8M34 9c5 4 5 10 0 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 48 48" width="44" height="44">
+                <path d="M18 6h8l-2 14h-4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                <path d="M22 20v6" stroke="currentColor" stroke-width="2" />
+                <path d="M12 30h20" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                <path d="M30 14c7 3 9 12 4 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                <path d="M10 42h28M20 42v-6h12v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+              </svg>
+            )}
+          </span>
+          <div>
+            <p class="tag-inline">{it.tag}</p>
+            <h3>{it.title}</h3>
+            <p>{it.text}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<Strata />
+
+<!-- ================= KENNTNISSE ================= -->
+<section id="kenntnisse" class="section" aria-labelledby="skills-h">
+  <div class="container">
+    <p class="section-label"><span>{num(6)}</span>{t.skills.label}</p>
+    <h2 id="skills-h">{t.skills.heading}</h2>
+
+    <div class="skills-grid">
+      {t.skills.groups.map((g) => (
+        <div class="skill-group">
+          <h3>{g.title}</h3>
+          <ul class="tags tags-lg">
+            {g.items.map((it) => <li>{it}</li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <div class="cv-grid">
+      <div class="edu">
+        <h3 class="sub-h">{t.skills.educationTitle}</h3>
+        <ol class="timeline">
+          {t.skills.education.map((e) => (
+            <li>
+              <p class="tl-date">{e.date}</p>
+              <h4>{e.title}</h4>
+              <p class="tl-place">{e.place}</p>
+              {e.text && <p>{e.text}</p>}
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div class="langs">
+        <h3 class="sub-h">{t.skills.languagesTitle}</h3>
+        <dl>
+          {t.skills.languages.map(([l, lvl]) => (
+            <div>
+              <dt>{l}</dt>
+              <dd>{lvl}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= KONTAKT ================= -->
+<section id="kontakt" class="section contact" aria-labelledby="contact-h">
+  <Contours
+    class="contact-contours"
+    seed={52}
+    width={1400}
+    height={600}
+    summits={[{ x: 200, y: 520, rings: 14, step: 30, start: 30, stretch: 1.5 }]}
+  />
+  <div class="container contact-inner">
+    <p class="section-label"><span>{num(7)}</span>{t.contact.label}</p>
+    <h2 id="contact-h">{t.contact.heading}</h2>
+    <p class="prose lead">{t.contact.text}</p>
+
+    <ul class="contact-list">
+      {site.showEmail && site.email && (
+        <li>
+          <span class="c-label">{t.contact.email}</span>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </li>
+      )}
+      {site.showPhone && site.phone && (
+        <li>
+          <span class="c-label">{t.contact.phone}</span>
+          <a href={`tel:${site.phone.replace(/\s+/g, '')}`}>{site.phone}</a>
+        </li>
+      )}
+      <li>
+        <span class="c-label">{t.contact.location}</span>
+        <span>{site.location}</span>
+      </li>
+      {site.links.map((l) => (
+        <li>
+          <span class="c-label">{l.label}</span>
+          <a href={l.href} rel="me noopener" target="_blank">{l.href.replace(/^https?:\/\/(www\.)?/, '')}</a>
+        </li>
+      ))}
+    </ul>
+
+    {site.showCv && (
+      <a class="btn btn-primary" href={cvHref} download={cvFile} type="application/pdf">
+        {cvFallback ? t.ui.cvGermanContact : t.contact.cv}
+      </a>
+    )}
+  </div>
+</section>

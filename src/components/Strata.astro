@@ -1,0 +1,16 @@
+---
+/** Decorative divider: a thin cross-section of folded strata. */
+interface Props {
+  flip?: boolean;
+}
+const { flip = false } = Astro.props;
+---
+
+<div class:list={['strata', { flip }]} aria-hidden="true">
+  <svg viewBox="0 0 1200 40" preserveAspectRatio="none" focusable="false">
+    <path class="s1" d="M0,8 C200,2 380,14 600,8 S1000,2 1200,9 L1200,0 L0,0 Z" />
+    <path class="s2" d="M0,16 C220,8 420,22 640,15 S1010,9 1200,17 L1200,9 C1000,2 820,14 600,8 S200,2 0,8 Z" />
+    <path class="s3" d="M0,25 C240,17 430,31 660,23 S1020,17 1200,26 L1200,17 C1010,9 840,21 640,15 S220,8 0,16 Z" />
+    <path class="s4" d="M0,33 C260,26 440,39 680,31 S1030,26 1200,34 L1200,26 C1020,17 860,29 660,23 S240,17 0,25 Z" />
+  </svg>
+</div>

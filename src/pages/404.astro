@@ -1,0 +1,16 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { pageUrl } from '../lib/paths';
+---
+
+<Layout lang="de">
+  <section class="section notfound">
+    <div class="container">
+      <p class="section-label"><span>404</span>Seite nicht gefunden · Page not found</p>
+      <h1>Hier ist kein Aufschluss.</h1>
+      <p class="prose lead">Diese Seite gibt es nicht. <span lang="en">This page does not exist.</span></p>
+      <a class="btn btn-primary" href={pageUrl('de')}>Zur Startseite</a>
+      <a class="btn btn-ghost" href={pageUrl('en')} lang="en">Home (English)</a>
+    </div>
+  </section>
+</Layout>
