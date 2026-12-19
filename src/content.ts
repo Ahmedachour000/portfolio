@@ -284,11 +284,11 @@ const de = {
     groups: [
       {
         title: 'Software',
-        items: ['QGIS', 'FEFLOW', 'GHEtool', 'GGU-Software (SIEVE, ATTERBERG, COMPACT u. a.)', 'Stereonet', 'MS Office'],
+        items: ['QGIS', 'FEFLOW', 'GHEtool', 'GGU-Software', 'Stereonet', 'MS Office'],
       },
       {
         title: 'GIS',
-        items: ['Geologische Karten', 'Digitalisierung', 'Flächenanalyse für Erdwärmesonden', 'Geoportal Berlin'],
+        items: ['Geologische Karten', 'Digitalisierung', 'Geothermische Flächenanalyse', 'Geoportal Berlin'],
       },
       {
         title: 'Normen',
@@ -566,11 +566,11 @@ const en: Content = {
     groups: [
       {
         title: 'Software',
-        items: ['QGIS', 'FEFLOW', 'GHEtool', 'GGU software (SIEVE, ATTERBERG, COMPACT and others)', 'Stereonet', 'MS Office'],
+        items: ['QGIS', 'FEFLOW', 'GHEtool', 'GGU software', 'Stereonet', 'MS Office'],
       },
       {
         title: 'GIS',
-        items: ['Geological maps', 'Digitising', 'Area analysis for borehole heat exchangers', 'Geoportal Berlin'],
+        items: ['Geological maps', 'Digitising', 'Geothermal site analysis', 'Geoportal Berlin'],
       },
       {
         title: 'Standards',
