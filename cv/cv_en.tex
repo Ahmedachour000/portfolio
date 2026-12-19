@@ -1,0 +1,190 @@
+%-------------------------------------------------------------
+% CV – Ahmed Achour (English), translated from lebenslauf_de.tex
+% Design basiert auf backend/templates/resume.tex.jinja
+% Compile:  tectonic cv_en.tex   (then copy cv_en.pdf to ../public/CV_Ahmed_Achour.pdf)
+%-------------------------------------------------------------
+
+\documentclass[a4paper,11pt]{article}
+
+%---------- Pakete ----------
+\usepackage{fontspec}
+\setmainfont{lmroman10}[
+  Extension = .otf,
+  UprightFont = *-regular,
+  BoldFont = *-bold,
+  ItalicFont = *-italic,
+  BoldItalicFont = *-bolditalic,
+]
+\usepackage[british]{babel}
+\usepackage{xcolor}
+\usepackage{ragged2e}
+\usepackage[empty]{fullpage}
+\usepackage{tabularx}
+\usepackage{titlesec}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{fontawesome}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+\geometry{left=1.4cm, top=0.9cm, right=1.4cm, bottom=0.8cm}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\urlstyle{same}
+\raggedright
+\flushbottom   % verteilt freien Platz gleichmäßig bis zum Seitenende
+\linespread{1.03}
+\setlength{\tabcolsep}{0pt}
+
+\hypersetup{
+  pdftitle={CV – Ahmed Achour},
+  pdfauthor={Ahmed Achour},
+}
+
+%---------- Foto ein/aus ----------
+% \fototrue  = Version mit Foto
+% \fotofalse = Version ohne Foto (z. B. für öffentliche Arbeitgeber)
+\newif\iffoto
+\fototrue
+
+%---------- Abschnittstitel (wie im Originaldesign) ----------
+\titleformat{\section}{%
+  \scshape\raggedright\large\bfseries
+}{}{0em}{}[\color{black}\titlerule]
+\titlespacing*{\section}{0pt}{8pt plus 6pt}{4pt plus 2pt}
+
+%---------- Befehle ----------
+% Eintrag: Titel | Zeitraum  //  Untertitel | Ort
+\newcommand{\cvEntry}[4]{%
+  \item
+  \begin{tabularx}{\linewidth}[t]{@{}>{\raggedright\arraybackslash}X@{\hspace{4mm}}r@{}}
+    \textbf{#1} & \footnotesize #2 \\
+    \textit{\footnotesize #3} & \textit{\footnotesize #4} \\
+  \end{tabularx}\vspace{-1mm}
+}
+% Einzeiliger Eintrag: Titel, Zusatz | Zeitraum
+\newcommand{\cvLine}[3]{%
+  \item
+  \begin{tabularx}{\linewidth}[t]{@{}>{\raggedright\arraybackslash}X@{\hspace{4mm}}r@{}}
+    \textbf{#1}\hspace{1mm}\textbar\hspace{1mm}#2 & \footnotesize #3 \\
+  \end{tabularx}\vspace{-1mm}
+}
+
+\renewcommand{\labelitemi}{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\renewcommand{\labelitemii}{--}
+
+\newcommand{\entriesStart}{\begin{itemize}[leftmargin=*, labelsep=1.5mm, itemsep=1.8mm plus 2mm, parsep=0pt, topsep=0pt, partopsep=0pt]}
+\newcommand{\entriesEnd}{\end{itemize}}
+\newcommand{\bulletsStart}{\begin{itemize}[leftmargin=3ex, rightmargin=1ex, labelsep=1.2mm, itemsep=0.7mm plus 1mm, parsep=0pt, topsep=1.3mm plus 0.6mm, partopsep=0pt]\small\justifying}
+\newcommand{\bulletsEnd}{\end{itemize}}
+
+%=============================================================
+\begin{document}
+
+%---------- HEADER ----------
+\noindent
+\begin{minipage}[c]{\iffoto 0.76\textwidth\else\textwidth\fi}
+  {\fontsize{26}{30}\selectfont\textbf{Ahmed Achour}}\\[3mm]
+  {\large B.Sc. Geotechnology \textbar{} Geothermal Energy \& Engineering Geology}\\[4mm]
+  \small
+  \faMapMarker\hspace{1.5mm}Berlin
+  \hspace{5mm}\faPhone\hspace{1.5mm}\href{tel:+491772642096}{+49 177 2642096}
+  \hspace{5mm}\faEnvelopeO\hspace{1.5mm}\href{mailto:achourahmed2000@gmail.com}{achourahmed2000@gmail.com}\\[1.2mm]
+  \faGlobe\hspace{1.5mm}\href{https://ahmedachour000.github.io/portfolio/}{ahmedachour000.github.io/portfolio}
+  \hspace{5mm}\faLinkedinSquare\hspace{1.5mm}\href{https://www.linkedin.com/in/ahmed-achour-}{ahmed-achour-}
+\end{minipage}%
+\iffoto
+\hfill
+\begin{minipage}[c]{0.2\textwidth}
+  \raggedleft
+  \begin{tikzpicture}
+    \begin{scope}
+      \clip (0,0) circle (1.35cm);
+      \node[inner sep=0pt] at (0,0) {\includegraphics[width=2.7cm]{foto_rund.jpg}};
+    \end{scope}
+    \draw[gray!45, line width=0.6pt] (0,0) circle (1.35cm);
+  \end{tikzpicture}
+\end{minipage}
+\fi
+
+\vspace{0.5mm}
+
+%---------- PROFILE ----------
+\section{Profile}
+\begin{justify}
+\small
+Geoscience student (B.Sc. Geotechnology, TU Berlin) focusing on \textbf{shallow geothermal energy} and \textbf{engineering geology}. Experience in geothermal potential assessment and borehole field design (QGIS, GHEtool, FEFLOW), geotechnical field and laboratory testing to DIN standards, and geological mapping.
+\end{justify}
+\vspace{-3mm}
+
+%---------- EDUCATION ----------
+\section{Education}
+\entriesStart
+  \cvLine{B.Sc. Geotechnology}{Technische Universität Berlin}{10/2022 – 03/2027}
+  \bulletsStart
+    \item Focus: engineering geology and soil mechanics, geothermal energy, geological mapping, mineralogy
+  \bulletsEnd
+
+  \cvLine{Baccalauréat (school-leaving exam), Experimental Sciences}{Djerba, Tunisia}{2019}
+\entriesEnd
+
+%---------- BACHELOR THESIS ----------
+\section{Bachelor Thesis}
+\entriesStart
+  \cvEntry{Geothermal potential of the DRK Klinikum Berlin Westend site – comparison of open- and closed-loop systems}
+          {09/2026 – 03/2027}
+          {TU Berlin \textperiodcentered{} Supervisor: Felix Schumann}{Berlin}
+  \bulletsStart
+    \item \textbf{GIS analysis in QGIS:} identification of the areas usable for borehole heat exchangers under Berlin regulations (Geoportal Berlin), and of the maximum number of boreholes and their output
+    \item \textbf{Sizing with GHEtool:} borehole heat exchanger field for a heating demand of \textbf{9.86~GWh/a} and a 5.5~MW peak load over 25~years; three scenarios (1,030/1,099/1,177 boreholes), maximum required depth 258.3~m
+    \item \textbf{Modelling with FEFLOW:} temperature development of the open-loop system over 20~years
+    \item \textbf{System comparison:} open-loop (production and injection wells) vs.\ closed-loop (borehole heat exchangers)
+  \bulletsEnd
+\entriesEnd
+
+%---------- PROJECTS ----------
+\section{Projects and Fieldwork}
+\entriesStart
+  \cvEntry{Engineering geology site investigation Grunewald \& Rudow}{05/2025 – 06/2025}
+          {Project module “Engineering Geological Investigation”, TU Berlin}{Berlin}
+  \bulletsStart
+    \item \textbf{Field tests:} test pit with sampling (DIN EN ISO 22475-1), dynamic probing (DPL, PANDA), dynamic plate load test, driven core sampling, densitometer, levelling
+    \item \textbf{Independent laboratory tests:} water content, loss on ignition, lime content, density, Proctor, Atterberg limits, sieve and hydrometer analysis (DIN EN ISO 17892, DIN 18125–18129)
+    \item Soil classification to DIN EN ISO 14688-1 and DIN 18196; evaluation with \textbf{GGU software}
+    \item Assessment of bearing capacity and relative density; preparation of a site report
+  \bulletsEnd
+
+  \cvEntry{Geological mapping in three areas of Germany}{2025 – 2026}
+          {TU Berlin \textperiodcentered{} an independent mapping report with geological map for each area}{Bavaria, NRW, Hesse}
+  \bulletsStart
+    \item \textbf{Maps in QGIS:} digitising outcrops, rock units and faults from own field data
+    \item \textbf{Bärlas–Benk, Münchberg Gneiss Complex (2026):} metamorphic units (amphibolite, paragneiss, prasinite, phyllite); fabric and fault measurements (Stereonet), tectonic interpretation of the nappe stack
+    \item \textbf{Hüttental–Puderbach, Rhenish Massif (2026):} Devonian to Lower Carboniferous succession; fold analysis (Stereonet), geological cross-section, determination of bed thicknesses
+    \item \textbf{Weißenborn–Lüderbach, Hesse (2025):} Triassic succession (Buntsandstein to Keuper); outcrop documentation with coordinates, bedding measurements, faults in the Netra Graben
+  \bulletsEnd
+
+  \cvLine{Geotechnology lab course}{TU Berlin}{06/2025 – 07/2025}
+  \bulletsStart
+    \item \textbf{Thermal conductivity of unconsolidated sediment:} measurements with the TEMPOS meter (needle probe) depending on compaction and water content; Gaussian error propagation
+    \item \textbf{Polarising microscopy:} birefringence, pleochroism and interference colours of minerals
+  \bulletsEnd
+\entriesEnd
+
+%---------- SKILLS ----------
+\section{Skills and Languages}
+\begin{itemize}[leftmargin=0pt, label={}, itemsep=0.8mm plus 1mm, parsep=0pt, topsep=0pt]
+  \small
+  \item \textbf{Geothermal energy:} potential assessment, borehole field design, numerical modelling, open/closed-loop systems
+  \item \textbf{Engineering geology:} site investigation with probing, plate load tests and test pits, soil classification
+  \item \textbf{Fieldwork:} mapping, structural measurements (geological compass), outcrop logging, sampling, cross-sections
+  \item \textbf{GIS:} QGIS (geological maps, digitising, area analysis for borehole heat exchangers), Geoportal Berlin
+  \item \textbf{Software:} FEFLOW, GHEtool, GGU software (SIEVE, ATTERBERG, COMPACT etc.), Stereonet, MS Office
+  \item \textbf{Languages:} Arabic (native), German (C1, telc), English (B2), French (B2)
+\end{itemize}
+
+\par\vskip 0pt plus -1fil
+\end{document}

@@ -1,0 +1,191 @@
+%-------------------------------------------------------------
+% Lebenslauf – Ahmed Achour (Deutsch)
+% Design basiert auf backend/templates/resume.tex.jinja
+% Kompilieren:  tectonic lebenslauf_de.tex   (dann lebenslauf_de.pdf nach ../public/Lebenslauf_Ahmed_Achour.pdf kopieren)
+% Kopie von resume-match/ahmed-cv/lebenslauf_de.tex, ergänzt um Portfolio- und LinkedIn-Link
+%-------------------------------------------------------------
+
+\documentclass[a4paper,11pt]{article}
+
+%---------- Pakete ----------
+\usepackage{fontspec}
+\setmainfont{lmroman10}[
+  Extension = .otf,
+  UprightFont = *-regular,
+  BoldFont = *-bold,
+  ItalicFont = *-italic,
+  BoldItalicFont = *-bolditalic,
+]
+\usepackage[ngerman]{babel}
+\usepackage{xcolor}
+\usepackage{ragged2e}
+\usepackage[empty]{fullpage}
+\usepackage{tabularx}
+\usepackage{titlesec}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{fontawesome}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+\geometry{left=1.4cm, top=0.9cm, right=1.4cm, bottom=0.8cm}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\urlstyle{same}
+\raggedright
+\flushbottom   % verteilt freien Platz gleichmäßig bis zum Seitenende
+\linespread{1.03}
+\setlength{\tabcolsep}{0pt}
+
+\hypersetup{
+  pdftitle={Lebenslauf – Ahmed Achour},
+  pdfauthor={Ahmed Achour},
+}
+
+%---------- Foto ein/aus ----------
+% \fototrue  = Version mit Foto
+% \fotofalse = Version ohne Foto (z. B. für öffentliche Arbeitgeber)
+\newif\iffoto
+\fototrue
+
+%---------- Abschnittstitel (wie im Originaldesign) ----------
+\titleformat{\section}{%
+  \scshape\raggedright\large\bfseries
+}{}{0em}{}[\color{black}\titlerule]
+\titlespacing*{\section}{0pt}{8pt plus 6pt}{4pt plus 2pt}
+
+%---------- Befehle ----------
+% Eintrag: Titel | Zeitraum  //  Untertitel | Ort
+\newcommand{\cvEntry}[4]{%
+  \item
+  \begin{tabularx}{\linewidth}[t]{@{}>{\raggedright\arraybackslash}X@{\hspace{4mm}}r@{}}
+    \textbf{#1} & \footnotesize #2 \\
+    \textit{\footnotesize #3} & \textit{\footnotesize #4} \\
+  \end{tabularx}\vspace{-1mm}
+}
+% Einzeiliger Eintrag: Titel, Zusatz | Zeitraum
+\newcommand{\cvLine}[3]{%
+  \item
+  \begin{tabularx}{\linewidth}[t]{@{}>{\raggedright\arraybackslash}X@{\hspace{4mm}}r@{}}
+    \textbf{#1}\hspace{1mm}\textbar\hspace{1mm}#2 & \footnotesize #3 \\
+  \end{tabularx}\vspace{-1mm}
+}
+
+\renewcommand{\labelitemi}{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\renewcommand{\labelitemii}{--}
+
+\newcommand{\entriesStart}{\begin{itemize}[leftmargin=*, labelsep=1.5mm, itemsep=1.8mm plus 2mm, parsep=0pt, topsep=0pt, partopsep=0pt]}
+\newcommand{\entriesEnd}{\end{itemize}}
+\newcommand{\bulletsStart}{\begin{itemize}[leftmargin=3ex, rightmargin=1ex, labelsep=1.2mm, itemsep=0.7mm plus 1mm, parsep=0pt, topsep=1.3mm plus 0.6mm, partopsep=0pt]\small\justifying}
+\newcommand{\bulletsEnd}{\end{itemize}}
+
+%=============================================================
+\begin{document}
+
+%---------- KOPF ----------
+\noindent
+\begin{minipage}[c]{\iffoto 0.76\textwidth\else\textwidth\fi}
+  {\fontsize{26}{30}\selectfont\textbf{Ahmed Achour}}\\[3mm]
+  {\large B.Sc. Geotechnologie \textbar{} Geothermie \& Ingenieurgeologie}\\[4mm]
+  \small
+  \faMapMarker\hspace{1.5mm}Berlin
+  \hspace{5mm}\faPhone\hspace{1.5mm}\href{tel:+491772642096}{+49 177 2642096}
+  \hspace{5mm}\faEnvelopeO\hspace{1.5mm}\href{mailto:achourahmed2000@gmail.com}{achourahmed2000@gmail.com}\\[1.2mm]
+  \faGlobe\hspace{1.5mm}\href{https://ahmedachour000.github.io/portfolio/}{ahmedachour000.github.io/portfolio}
+  \hspace{5mm}\faLinkedinSquare\hspace{1.5mm}\href{https://www.linkedin.com/in/ahmed-achour-}{ahmed-achour-}
+\end{minipage}%
+\iffoto
+\hfill
+\begin{minipage}[c]{0.2\textwidth}
+  \raggedleft
+  \begin{tikzpicture}
+    \begin{scope}
+      \clip (0,0) circle (1.35cm);
+      \node[inner sep=0pt] at (0,0) {\includegraphics[width=2.7cm]{foto_rund.jpg}};
+    \end{scope}
+    \draw[gray!45, line width=0.6pt] (0,0) circle (1.35cm);
+  \end{tikzpicture}
+\end{minipage}
+\fi
+
+\vspace{0.5mm}
+
+%---------- KURZPROFIL ----------
+\section{Kurzprofil}
+\begin{justify}
+\small
+Angehender Geowissenschaftler (B.Sc. Geotechnologie, TU Berlin) mit Schwerpunkt \textbf{oberflächennahe Geothermie} und \textbf{Ingenieurgeologie}. Erfahrung in geothermischer Potenzialbewertung und Sondenfeldauslegung (QGIS, GHEtool, FEFLOW), geotechnischen Feld- und Laborversuchen nach DIN sowie geologischer Kartierung.
+\end{justify}
+\vspace{-3mm}
+
+%---------- AUSBILDUNG ----------
+\section{Ausbildung}
+\entriesStart
+  \cvLine{B.Sc. Geotechnologie}{Technische Universität Berlin}{10/2022 – 03/2027}
+  \bulletsStart
+    \item Schwerpunkte: Ingenieurgeologie und Bodenmechanik, Geothermie, Geologische Kartierung, Mineralogie
+  \bulletsEnd
+
+  \cvLine{Abitur (Baccalauréat), Experimentalwissenschaften}{Djerba, Tunesien}{2019}
+\entriesEnd
+
+%---------- BACHELORARBEIT ----------
+\section{Bachelorarbeit}
+\entriesStart
+  \cvEntry{Bestimmung des geothermischen Potenzials auf dem Gelände des DRK Klinikums Berlin Westend – Vergleich offener und geschlossener Systeme}
+          {09/2026 – 03/2027}
+          {TU Berlin \textperiodcentered{} Betreuer: Felix Schumann}{Berlin}
+  \bulletsStart
+    \item \textbf{GIS-Analyse in QGIS:} Ermittlung der nutzbaren Flächen für Erdwärmesonden nach den Berliner Vorgaben (Geoportal Berlin) sowie der maximalen Sondenanzahl und ihrer Leistung
+    \item \textbf{Dimensionierung mit GHEtool:} Erdwärmesondenfeld für \textbf{9,86~GWh/a} Heizwärmebedarf und 5,5~MW Spitzenlast über 20~Jahre; drei Szenarien (1.030/1.099/1.177 Sonden), maximal erforderliche Tiefe bis 259~m
+    \item \textbf{Modellierung mit FEFLOW:} Temperaturentwicklung des offenen Systems über 20~Jahre
+    \item \textbf{Systemvergleich:} offenes System (Förder- und Schluckbrunnen) vs. geschlossenes System (Erdwärmesonden)
+  \bulletsEnd
+\entriesEnd
+
+%---------- PROJEKTE ----------
+\section{Projekte und Geländearbeit}
+\entriesStart
+  \cvEntry{Ingenieurgeologische Standorterkundung Grunewald \& Rudow}{05/2025 – 06/2025}
+          {Projektmodul „Ingenieurgeologische Erkundung“, TU Berlin}{Berlin}
+  \bulletsStart
+    \item \textbf{Feldversuche:} Schurf mit Probenahme (DIN EN ISO 22475-1), Rammsondierung (DPL, PANDA), dynamischer Plattendruckversuch, Rammkernsondierung, Densitometer, Nivellement
+    \item \textbf{Eigenverantwortliche Laborversuche:} Wassergehalt, Glühverlust, Kalkgehalt, Dichte, Proctor, Atterberg-Grenzen, Sieb- und Schlämmanalyse (DIN EN ISO 17892, DIN 18125–18129)
+    \item Bodenklassifikation nach DIN EN ISO 14688-1 und DIN 18196; Auswertung mit \textbf{GGU-Software}
+    \item Bewertung von Tragfähigkeit und Lagerungsdichte; Erstellung eines Standortgutachtens
+  \bulletsEnd
+
+  \cvEntry{Geologische Kartierungen in drei Gebieten Deutschlands}{2025 – 2026}
+          {TU Berlin \textperiodcentered{} je ein eigenständiger Kartierbericht mit geologischer Karte}{Bayern, NRW, Hessen}
+  \bulletsStart
+    \item \textbf{Karten in QGIS:} Digitalisierung von Aufschlüssen, Gesteinseinheiten und Störungen aus eigenen Geländedaten
+    \item \textbf{Bärlas–Benk, Münchberger Gneismasse (2026):} metamorphe Einheiten (Amphibolit, Paragneis, Prasinit, Phyllit); Gefüge- und Störungsmessungen (Stereonet), tektonische Deutung der Deckenstapelung
+    \item \textbf{Hüttental–Puderbach, Rheinisches Schiefergebirge (2026):} Schichtfolge vom Devon bis zum Unterkarbon; Faltenanalyse (Stereonet), geologisches Profil, Bestimmung der Schichtmächtigkeiten
+    \item \textbf{Weißenborn–Lüderbach, Hessen (2025):} Trias-Schichtfolge (Buntsandstein bis Keuper); Aufschlussdokumentation mit Koordinaten, Lagerungsmessungen, Störungen im Netra-Graben
+  \bulletsEnd
+
+  \cvLine{Laborpraktikum Geotechnologie}{TU Berlin}{06/2025 – 07/2025}
+  \bulletsStart
+    \item \textbf{Wärmeleitfähigkeit von Lockergestein:} Messung mit dem TEMPOS-Messgerät (Nadelsonde) in Abhängigkeit von Verdichtung und Wassergehalt; Fehlerrechnung nach Gauß
+    \item \textbf{Polarisationsmikroskopie:} Doppelbrechung, Pleochroismus und Interferenzfarben an Mineralen
+  \bulletsEnd
+\entriesEnd
+
+%---------- FACHKENNTNISSE ----------
+\section{Fachkenntnisse und Sprachen}
+\begin{itemize}[leftmargin=0pt, label={}, itemsep=0.8mm plus 1mm, parsep=0pt, topsep=0pt]
+  \small
+  \item \textbf{Geothermie:} Potenzialbewertung, Sondenfeldauslegung, numerische Modellierung, offene/geschlossene Systeme
+  \item \textbf{Ingenieurgeologie:} Baugrunderkundung mit Sondierungen, Plattendruckversuch und Schurf, Bodenklassifikation
+  \item \textbf{Geländearbeit:} Kartierung, Gefügemessung (Geologenkompass), Aufschlussaufnahme, Probenahme, Profile
+  \item \textbf{GIS:} QGIS (geologische Karten, Digitalisierung, Flächenanalyse für Erdwärmesonden), Geoportal Berlin
+  \item \textbf{Software:} FEFLOW, GHEtool, GGU-Software (SIEVE, ATTERBERG, COMPACT u.\,a.), Stereonet, MS Office
+  \item \textbf{Sprachen:} Arabisch (Muttersprache), Deutsch (C1, telc), Englisch (B2), Französisch (B2)
+\end{itemize}
+
+\par\vskip 0pt plus -1fil % freien Platz auf die Abstände verteilen statt unten leer lassen
+\end{document}

@@ -127,15 +127,6 @@ const de = {
         tools: ['in Bearbeitung'],
       },
     ] as Step[],
-    paramsHeading: 'Randbedingungen GHEtool',
-    params: [
-      ['Wärmeleitfähigkeit Untergrund', '2,30 W/(m·K)'],
-      ['Untergrundtemperatur', '11,5 °C'],
-      ['Sondentyp', 'Doppel-U-Rohr DN32, Bohrloch 140 mm'],
-      ['Wärmeträger', '25 % Monoethylenglykol'],
-      ['Wärmepumpe', 'SCOP 4,0 (Heizen)'],
-      ['Grenzen Fluidtemperatur', '−3 °C bis 25 °C'],
-    ],
     figuresHeading: 'Modell und Ergebnisse aus FEFLOW', // with GHEtool figures: 'Ergebnisse aus GHEtool und FEFLOW'
     figures: [
       {
@@ -408,15 +399,6 @@ const en: Content = {
         text: 'Open-loop system (production and injection wells) versus closed-loop system (borehole heat exchangers).',
         tools: ['in progress'],
       },
-    ],
-    paramsHeading: 'GHEtool boundary conditions',
-    params: [
-      ['Ground thermal conductivity', '2.30 W/(m·K)'],
-      ['Ground temperature', '11.5 °C'],
-      ['Borehole type', 'Double U-tube DN32, 140 mm borehole'],
-      ['Heat transfer fluid', '25 % monoethylene glycol'],
-      ['Heat pump', 'SCOP 4.0 (heating)'],
-      ['Fluid temperature limits', '−3 °C to 25 °C'],
     ],
     figuresHeading: 'FEFLOW model and results', // with GHEtool figures: 'Results from GHEtool and FEFLOW'
     figures: [

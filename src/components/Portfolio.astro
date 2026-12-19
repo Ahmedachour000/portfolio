@@ -122,18 +122,6 @@ const num = (n: number) => String(n).padStart(2, '0');
           ))}
         </ol>
       </div>
-
-      <aside class="params" aria-labelledby="params-h">
-        <h4 id="params-h" class="sub-h">{t.thesis.paramsHeading}</h4>
-        <dl>
-          {t.thesis.params.map(([k, v]) => (
-            <div>
-              <dt>{k}</dt>
-              <dd>{v}</dd>
-            </div>
-          ))}
-        </dl>
-      </aside>
     </div>
 
     <h4 class="sub-h figures-h">{t.thesis.figuresHeading}</h4>

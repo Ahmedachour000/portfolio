@@ -16,14 +16,14 @@ export const site = {
   showPhone: true,
 
   /**
-   * CV PDFs in /public. While `en` is empty, the English page links the
-   * German CV and labels it as German. Add 'CV_Ahmed_Achour.pdf' once it exists.
+   * CV PDFs in /public, built from cv/lebenslauf_de.tex and cv/cv_en.tex.
+   * If `en` is empty, the English page links the German CV and labels it German.
    */
-  cv: { de: 'Lebenslauf_Ahmed_Achour.pdf', en: '' } as Record<'de' | 'en', string>,
+  cv: { de: 'Lebenslauf_Ahmed_Achour.pdf', en: 'CV_Ahmed_Achour.pdf' } as Record<'de' | 'en', string>,
   showCv: true,
 
   /** Optional profile links, e.g. { label: 'LinkedIn', href: 'https://…' } */
   links: [
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ahmed-achour-1b99903a6' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ahmed-achour-' },
   ] as { label: string; href: string }[],
 };

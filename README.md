@@ -32,11 +32,15 @@ Every fact on the site comes from Ahmed's CV and his project reports. Keep it th
 
 ### CV download
 
-The German CV is `public/Lebenslauf_Ahmed_Achour.pdf`, a copy of `lebenslauf_de.pdf`. Replace it whenever the CV changes.
-The English page links the same German PDF, labelled "German CV", until an English CV exists. Then:
+The CVs are built from LaTeX sources in `cv/` with [Tectonic](https://tectonic-typesetting.github.io):
 
-1. Copy it to `public/CV_Ahmed_Achour.pdf`.
-2. In `src/config.ts` set `cv.en` to `'CV_Ahmed_Achour.pdf'`.
+```bash
+cd cv
+tectonic -X compile lebenslauf_de.tex && cp lebenslauf_de.pdf ../public/Lebenslauf_Ahmed_Achour.pdf
+tectonic -X compile cv_en.tex && cp cv_en.pdf ../public/CV_Ahmed_Achour.pdf
+```
+
+`cv/lebenslauf_de.tex` is a copy of `resume-match/ahmed-cv/lebenslauf_de.tex` with the portfolio and LinkedIn links added to the header. `cv/cv_en.tex` is its English translation.
 
 ### Privacy
 
