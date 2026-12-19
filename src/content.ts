@@ -13,6 +13,8 @@ export interface Figure {
   h: number;
   alt: string;
   caption: string;
+  /** true = kept in the data but not shown on the site */
+  hidden?: boolean;
 }
 
 export interface Stat {
@@ -63,6 +65,7 @@ const de = {
     prev: 'Vorherige Abbildung',
     next: 'Nächste Abbildung',
     figure: 'Abb.',
+    darkTheme: 'Dunkles Design',
     cvGermanHero: 'Lebenslauf (PDF)',
     cvGermanContact: 'Lebenslauf herunterladen (PDF)',
   },
@@ -85,7 +88,7 @@ const de = {
   },
   profile: {
     label: 'Profil',
-    text: 'Angehender Geowissenschaftler (B.Sc. Geotechnologie, TU Berlin) mit Schwerpunkt oberflächennahe Geothermie und Ingenieurgeologie. Erfahrung in geothermischer Potenzialbewertung und Sondenfeldauslegung (QGIS, GHEtool, FEFLOW), geotechnischen Feld- und Laborversuchen nach DIN sowie geologischer Kartierung.',
+    text: 'Ich bin angehender Geowissenschaftler mit Schwerpunkt oberflächennahe Geothermie und Ingenieurgeologie. Ich habe Erfahrung in geothermischer Potenzialbewertung und Sondenfeldauslegung (QGIS, GHEtool, FEFLOW), geotechnischen Feld- und Laborversuchen nach DIN sowie geologischer Kartierung.',
   },
   projects: { heading: 'Projekte' },
   thesis: {
@@ -133,16 +136,18 @@ const de = {
       ['Wärmepumpe', 'SCOP 4,0 (Heizen)'],
       ['Grenzen Fluidtemperatur', '−3 °C bis 25 °C'],
     ],
-    figuresHeading: 'Ergebnisse aus GHEtool und FEFLOW',
+    figuresHeading: 'Modell und Ergebnisse aus FEFLOW', // with GHEtool figures: 'Ergebnisse aus GHEtool und FEFLOW'
     figures: [
       {
         ...img.scenario,
+        hidden: true, // GHEtool figures hidden for now (user request)
         alt: 'GHEtool-Bericht, Szenario 2.2: Lageplan des Sondenfelds, Eingabedaten und Diagramm der mittleren Fluidtemperatur über 25 Jahre',
         caption:
           'GHEtool, Szenario mit 1.099 Erdwärmesonden: Sondentiefe 242,1 m, Sondenabstand 6,1 m. Die mittlere Fluidtemperatur sinkt über 25 Jahre bis auf die Grenze von −3,00 °C.',
       },
       {
         ...img.load,
+        hidden: true,
         alt: 'GHEtool-Tabelle der monatlichen Heizlast von Januar bis Dezember mit Grund- und Spitzenlast',
         caption:
           'GHEtool, Lastdaten: 9.862.000 kWh/a Heizwärmebedarf, monatlich verteilt; Spitzenlast 5.477,3 kW, kein Kühlbedarf.',
@@ -345,6 +350,7 @@ const en: Content = {
     prev: 'Previous figure',
     next: 'Next figure',
     figure: 'Fig.',
+    darkTheme: 'Dark theme',
     cvGermanHero: 'German CV (PDF)',
     cvGermanContact: 'Download German CV (PDF)',
   },
@@ -367,7 +373,7 @@ const en: Content = {
   },
   profile: {
     label: 'Profile',
-    text: 'Geoscience student (B.Sc. Geotechnology, TU Berlin) focusing on shallow geothermal energy and engineering geology. Experience in geothermal potential assessment and borehole field design (QGIS, GHEtool, FEFLOW), geotechnical field and laboratory tests to DIN standards, and geological mapping.',
+    text: 'I am a geoscience student focusing on shallow geothermal energy and engineering geology. I have experience in geothermal potential assessment and borehole field design (QGIS, GHEtool, FEFLOW), geotechnical field and laboratory tests to DIN standards, and geological mapping.',
   },
   projects: { heading: 'Projects' },
   thesis: {
@@ -415,16 +421,18 @@ const en: Content = {
       ['Heat pump', 'SCOP 4.0 (heating)'],
       ['Fluid temperature limits', '−3 °C to 25 °C'],
     ],
-    figuresHeading: 'Results from GHEtool and FEFLOW',
+    figuresHeading: 'FEFLOW model and results', // with GHEtool figures: 'Results from GHEtool and FEFLOW'
     figures: [
       {
         ...img.scenario,
+        hidden: true, // GHEtool figures hidden for now (user request)
         alt: 'GHEtool report, scenario 2.2: borehole field layout, input data and chart of the average fluid temperature over 25 years',
         caption:
           'GHEtool, scenario with 1,099 borehole heat exchangers: depth 242.1 m, spacing 6.1 m. Over 25 years the average fluid temperature falls to the −3.00 °C limit.',
       },
       {
         ...img.load,
+        hidden: true,
         alt: 'GHEtool table of the monthly heating load from January to December with base and peak load',
         caption:
           'GHEtool, load data: 9,862,000 kWh/a heating demand distributed by month; peak load 5,477.3 kW, no cooling demand.',

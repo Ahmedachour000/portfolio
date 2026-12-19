@@ -1,3 +1,24 @@
+// ---------- Light / dark theme ----------
+const themeBtn = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+const themeMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+
+function applyTheme(theme: 'light' | 'dark') {
+  document.documentElement.setAttribute('data-theme', theme);
+  themeBtn?.setAttribute('aria-pressed', String(theme === 'dark'));
+  themeMeta?.setAttribute('content', theme === 'dark' ? '#121615' : '#f6f1e8');
+}
+
+applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+themeBtn?.addEventListener('click', () => {
+  const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  applyTheme(next);
+  try {
+    localStorage.setItem('theme', next);
+  } catch {
+    /* storage blocked: the choice lasts for this page only */
+  }
+});
+
 // ---------- Mobile navigation ----------
 const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
 const nav = document.querySelector<HTMLElement>('[data-nav]');

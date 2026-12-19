@@ -16,6 +16,8 @@ const cvFile = site.cv[lang] || site.cv.de;
 const cvHref = asset(cvFile);
 const cvFallback = !site.cv[lang];
 const fig = t.ui.figure;
+const thesisFigs = t.thesis.figures.filter((f) => !f.hidden);
+const siteFigs = t.site.figures.filter((f) => !f.hidden);
 const num = (n: number) => String(n).padStart(2, '0');
 ---
 
@@ -136,7 +138,7 @@ const num = (n: number) => String(n).padStart(2, '0');
 
     <h4 class="sub-h figures-h">{t.thesis.figuresHeading}</h4>
     <div class="fig-grid thesis-figs">
-      {t.thesis.figures.map((f, i) => (
+      {thesisFigs.map((f, i) => (
         <Fig fig={f} group="thesis" number={`${fig} ${i + 1}`} enlarge={t.ui.enlarge} class={`tf-${i + 1}`} />
       ))}
     </div>
@@ -167,8 +169,8 @@ const num = (n: number) => String(n).padStart(2, '0');
     </div>
 
     <div class="fig-grid site-figs">
-      {t.site.figures.map((f, i) => (
-        <Fig fig={f} group="site" number={`${fig} ${t.thesis.figures.length + i + 1}`} enlarge={t.ui.enlarge} class={`sf-${i + 1}`} />
+      {siteFigs.map((f, i) => (
+        <Fig fig={f} group="site" number={`${fig} ${thesisFigs.length + i + 1}`} enlarge={t.ui.enlarge} class={`sf-${i + 1}`} />
       ))}
     </div>
   </div>

@@ -44,8 +44,9 @@
   color-scheme: light;
 }
 
+/* dark theme: follows the system until the visitor picks one */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme]) {
     --paper: #121615;
     --paper-2: #181e1d;
     --card: #1c2322;
@@ -74,6 +75,36 @@
     --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.3), 0 24px 48px -20px rgba(0, 0, 0, 0.6);
     color-scheme: dark;
   }
+}
+
+:root[data-theme="dark"] {
+  --paper: #121615;
+  --paper-2: #181e1d;
+  --card: #1c2322;
+  --ink: #ece5d8;
+  --ink-2: #d2cbbd;
+  --muted: #a19f95;
+  --line: #2d3634;
+  --line-strong: #3d4845;
+
+  --terra: #e07b50;
+  --terra-ink: #f09a72;
+  --ochre: #ddaa4c;
+  --moss: #9db27a;
+  --teal: #6fb9b5;
+  --teal-2: #8ccdc8;
+
+  --contour: rgba(200, 180, 140, 0.09);
+  --contour-index: rgba(200, 180, 140, 0.18);
+
+  --s1: #6b5a40;
+  --s2: #7a4f36;
+  --s3: #4e5a3c;
+  --s4: #2f4c4b;
+
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.3), 0 24px 48px -20px rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
 }
 
 /* ---------- Base ---------- */
@@ -350,6 +381,40 @@ ol {
   color: var(--terra-ink);
 }
 
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.theme-toggle:hover {
+  border-color: var(--terra);
+  color: var(--terra-ink);
+}
+
+.theme-toggle .i-sun,
+:root[data-theme='dark'] .theme-toggle .i-moon {
+  display: none;
+}
+
+:root[data-theme='dark'] .theme-toggle .i-sun {
+  display: block;
+}
+
+/* without JavaScript the theme follows the system and the button is useless */
+:root:not([data-theme]) .theme-toggle {
+  display: none;
+}
+
 .nav-toggle {
   display: none;
 }
@@ -470,11 +535,17 @@ ol {
   transform: translateY(-1px);
 }
 
+/* dark theme: follows the system until the visitor picks one */
 @media (prefers-color-scheme: dark) {
-  .btn-primary,
-  .btn-primary:hover {
+  :root:not([data-theme]) .btn-primary,
+  :root:not([data-theme]) .btn-primary:hover {
     color: #111;
   }
+}
+
+:root[data-theme="dark"] .btn-primary,
+:root[data-theme="dark"] .btn-primary:hover {
+  color: #111;
 }
 
 .btn-ghost {
@@ -958,10 +1029,15 @@ ol {
   box-shadow: 0 0 0 5px var(--paper-2);
 }
 
+/* dark theme: follows the system until the visitor picks one */
 @media (prefers-color-scheme: dark) {
-  .step-no {
+  :root:not([data-theme]) .step-no {
     color: #111;
   }
+}
+
+:root[data-theme="dark"] .step-no {
+  color: #111;
 }
 
 .step:last-child .step-no {
@@ -1507,10 +1583,15 @@ ol {
   background: rgba(255, 255, 255, 0.35);
 }
 
+/* dark theme: follows the system until the visitor picks one */
 @media (prefers-color-scheme: dark) {
-  .contact {
+  :root:not([data-theme]) .contact {
     background: #163a3c;
   }
+}
+
+:root[data-theme="dark"] .contact {
+  background: #163a3c;
 }
 
 .contact-list {
