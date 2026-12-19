@@ -321,14 +321,11 @@ const de = {
   contact: {
     label: 'Kontakt',
     heading: 'Ich freue mich auf Ihre Nachricht',
-    text: 'Für Praktika und Einstiegspositionen in Geothermie, Ingenieurgeologie und Hydrogeologie erreichen Sie mich am besten per E-Mail.',
+    text: 'Ich suche Praktika und Einstiegspositionen in Geothermie, Ingenieurgeologie und Hydrogeologie.',
     email: 'E-Mail',
     phone: 'Telefon',
     location: 'Standort',
     cv: 'Lebenslauf herunterladen (PDF)',
-  },
-  footer: {
-    note: 'Die Abbildungen stammen aus Studienprojekten an der TU Berlin.',
   },
 };
 
@@ -606,14 +603,11 @@ const en: Content = {
   contact: {
     label: 'Contact',
     heading: 'I look forward to hearing from you',
-    text: 'For internships and entry-level positions in geothermal energy, engineering geology and hydrogeology, email is the best way to reach me.',
+    text: 'I am looking for internships and entry-level positions in geothermal energy, engineering geology and hydrogeology.',
     email: 'Email',
     phone: 'Phone',
     location: 'Location',
     cv: 'Download CV (PDF)',
-  },
-  footer: {
-    note: 'The figures come from study projects at TU Berlin.',
   },
 };
 
