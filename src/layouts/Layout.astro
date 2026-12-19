@@ -79,6 +79,19 @@ const jsonLd = {
           </svg>
         </a>
 
+        <nav id="site-nav" class="site-nav" aria-label={t.ui.menu} data-nav>
+          <ul>
+            {t.nav.map((n) => (
+              <li><a href={`#${n.id}`}>{n.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+
+        <a class="lang-switch" href={pageUrl(other)} hreflang={other} lang={other}>
+          <span aria-hidden="true">{t.ui.langSwitchShort}</span>
+          <span class="visually-hidden">{t.ui.langSwitch}</span>
+        </a>
+
         <button
           class="nav-toggle"
           type="button"
@@ -89,18 +102,6 @@ const jsonLd = {
           <span class="visually-hidden">{t.ui.menu}</span>
           <span class="nav-toggle-bars" aria-hidden="true"></span>
         </button>
-
-        <nav id="site-nav" class="site-nav" aria-label={t.ui.menu} data-nav>
-          <ul>
-            {t.nav.map((n) => (
-              <li><a href={`#${n.id}`}>{n.label}</a></li>
-            ))}
-          </ul>
-          <a class="lang-switch" href={pageUrl(other)} hreflang={other} lang={other}>
-            <span aria-hidden="true">{t.ui.langSwitchShort}</span>
-            <span class="visually-hidden">{t.ui.langSwitch}</span>
-          </a>
-        </nav>
       </div>
     </header>
 

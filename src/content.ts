@@ -68,17 +68,15 @@ const de = {
   },
   nav: [
     { id: 'profil', label: 'Profil' },
-    { id: 'bachelorarbeit', label: 'Bachelorarbeit' },
-    { id: 'erkundung', label: 'Baugrund' },
-    { id: 'kartierung', label: 'Kartierung' },
+    { id: 'projekte', label: 'Projekte' },
     { id: 'kenntnisse', label: 'Kenntnisse' },
     { id: 'kontakt', label: 'Kontakt' },
   ],
   hero: {
-    eyebrow: 'Portfolio · Berlin',
+    eyebrow: 'Berlin',
     title: 'B.Sc. Geotechnologie | Geothermie & Ingenieurgeologie',
     lead:
-      'Ich studiere Geotechnologie an der TU Berlin. Hier zeige ich Projekte aus meinem Studium: von der Auslegung eines Erdwärmesondenfelds über die Baugrunderkundung bis zur geologischen Kartierung.',
+      'Hallo, ich bin Ahmed. Ich studiere Geotechnologie an der TU Berlin und interessiere mich vor allem für Geothermie und Ingenieurgeologie. Hier zeige ich, woran ich im Studium gearbeitet habe – von meiner Bachelorarbeit bis zur Gelände- und Laborarbeit.',
     ctaProjects: 'Projekte ansehen',
     ctaContact: 'Kontakt',
     cv: 'Lebenslauf (PDF)',
@@ -87,26 +85,9 @@ const de = {
   },
   profile: {
     label: 'Profil',
-    heading: 'Untergrund verstehen, Energie nutzbar machen',
-    text: [
-      'Angehender Geowissenschaftler (B.Sc. Geotechnologie, TU Berlin) mit Schwerpunkt oberflächennahe Geothermie und Ingenieurgeologie. Erfahrung in geothermischer Potenzialbewertung und Sondenfeldauslegung (QGIS, GHEtool, FEFLOW), geotechnischen Feld- und Laborversuchen nach DIN sowie geologischer Kartierung.',
-      'Nach meinem Abitur in Tunesien studiere ich in Deutschland vollständig auf Deutsch. Ich suche Praktika und Einstiegspositionen in Geothermie, Ingenieurgeologie und Hydrogeologie.',
-    ],
-    focus: [
-      {
-        title: 'Geothermie',
-        text: 'Potenzialbewertung, Sondenfeldauslegung, numerische Modellierung, offene und geschlossene Systeme',
-      },
-      {
-        title: 'Ingenieurgeologie',
-        text: 'Baugrunderkundung mit Sondierungen, Plattendruckversuch und Schurf, Bodenklassifikation',
-      },
-      {
-        title: 'Geländearbeit',
-        text: 'Kartierung, Gefügemessung (Geologenkompass), Aufschlussaufnahme, Probenahme, Profile',
-      },
-    ],
+    text: 'Angehender Geowissenschaftler (B.Sc. Geotechnologie, TU Berlin) mit Schwerpunkt oberflächennahe Geothermie und Ingenieurgeologie. Erfahrung in geothermischer Potenzialbewertung und Sondenfeldauslegung (QGIS, GHEtool, FEFLOW), geotechnischen Feld- und Laborversuchen nach DIN sowie geologischer Kartierung.',
   },
+  projects: { heading: 'Projekte' },
   thesis: {
     label: 'Bachelorarbeit · laufend',
     heading:
@@ -369,17 +350,15 @@ const en: Content = {
   },
   nav: [
     { id: 'profil', label: 'Profile' },
-    { id: 'bachelorarbeit', label: 'Thesis' },
-    { id: 'erkundung', label: 'Site investigation' },
-    { id: 'kartierung', label: 'Mapping' },
+    { id: 'projekte', label: 'Projects' },
     { id: 'kenntnisse', label: 'Skills' },
     { id: 'kontakt', label: 'Contact' },
   ],
   hero: {
-    eyebrow: 'Portfolio · Berlin',
+    eyebrow: 'Berlin',
     title: 'B.Sc. Geotechnology | Geothermal Energy & Engineering Geology',
     lead:
-      'I study Geotechnology at TU Berlin. This site shows projects from my studies: from sizing a borehole heat exchanger field to site investigation and geological mapping.',
+      'Hi, I’m Ahmed. I study Geotechnology at TU Berlin and I’m most interested in geothermal energy and engineering geology. Here you can see what I’ve worked on during my studies, from my bachelor thesis to fieldwork and lab tests.',
     ctaProjects: 'View projects',
     ctaContact: 'Contact',
     cv: 'CV (PDF)',
@@ -388,26 +367,9 @@ const en: Content = {
   },
   profile: {
     label: 'Profile',
-    heading: 'Understanding the subsurface, putting its energy to use',
-    text: [
-      'Geoscience student (B.Sc. Geotechnology, TU Berlin) focusing on shallow geothermal energy and engineering geology. Experience in geothermal potential assessment and borehole field design (QGIS, GHEtool, FEFLOW), geotechnical field and laboratory tests to DIN standards, and geological mapping.',
-      'After my school-leaving exam in Tunisia, I have been studying in Germany entirely in German. I am looking for internships and entry-level positions in geothermal energy, engineering geology and hydrogeology.',
-    ],
-    focus: [
-      {
-        title: 'Geothermal energy',
-        text: 'Potential assessment, borehole field design, numerical modelling, open- and closed-loop systems',
-      },
-      {
-        title: 'Engineering geology',
-        text: 'Site investigation with soundings, plate load tests and test pits, soil classification',
-      },
-      {
-        title: 'Fieldwork',
-        text: 'Mapping, structural measurements (geological compass), outcrop logging, sampling, cross-sections',
-      },
-    ],
+    text: 'Geoscience student (B.Sc. Geotechnology, TU Berlin) focusing on shallow geothermal energy and engineering geology. Experience in geothermal potential assessment and borehole field design (QGIS, GHEtool, FEFLOW), geotechnical field and laboratory tests to DIN standards, and geological mapping.',
   },
+  projects: { heading: 'Projects' },
   thesis: {
     label: 'Bachelor thesis · ongoing',
     heading:

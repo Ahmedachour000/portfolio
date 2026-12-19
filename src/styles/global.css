@@ -147,22 +147,43 @@ a:hover {
 h1,
 h2,
 h3,
-h4 {
+h4,
+h5 {
   margin: 0;
   color: var(--ink);
   line-height: 1.2;
 }
 
 h1,
-h2 {
+h2,
+.project-title,
+.projects-h {
   font-family: var(--font-serif);
   font-weight: 600;
   letter-spacing: -0.015em;
 }
 
-h2 {
+h2,
+.project-title {
   font-size: clamp(1.75rem, 3.2vw, 2.4rem);
   max-width: 28ch;
+}
+
+.projects-h {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  max-width: none;
+  margin-bottom: 2.75rem;
+  font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+}
+
+.projects-h span {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--muted);
 }
 
 h3 {
@@ -171,6 +192,11 @@ h3 {
 }
 
 h4 {
+  font-size: 1.1rem;
+  font-weight: 650;
+}
+
+h5 {
   font-size: 1.02rem;
   font-weight: 650;
 }
@@ -241,9 +267,12 @@ ol {
 .header-inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   height: 100%;
   gap: 1rem;
+}
+
+.header-inner .brand {
+  margin-right: auto;
 }
 
 .brand {
@@ -413,10 +442,6 @@ ol {
     font-size: 1.05rem;
     border-bottom: 1px solid var(--line);
   }
-
-  .site-nav .lang-switch {
-    align-self: flex-start;
-  }
 }
 
 /* ---------- Buttons, labels, tags ---------- */
@@ -467,7 +492,7 @@ ol {
 .tag-inline,
 .tl-date,
 .fig-num,
-.photo-coords {
+.photo-place {
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 500;
@@ -729,8 +754,21 @@ ol {
   border-radius: 50%;
 }
 
-.photo-coords {
+.photo-place {
+  display: grid;
+  justify-items: center;
+  gap: 0.3rem;
   margin-top: 1.75rem;
+}
+
+.photo-place .place {
+  color: var(--terra-ink);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.photo-place .coords {
   color: var(--muted);
   font-size: 0.72rem;
 }
@@ -742,15 +780,15 @@ ol {
 
   .hero-photo {
     order: -1;
-    justify-self: start;
-    margin: 1.5rem 0 1rem 1.5rem;
+    justify-self: center;
+    margin: 1.5rem auto 1rem;
   }
 
   .photo-frame {
     width: 180px;
   }
 
-  .photo-coords {
+  .photo-place .coords {
     display: none;
   }
 
@@ -780,63 +818,18 @@ ol {
 }
 
 /* Profile */
-.profile-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-  gap: clamp(2rem, 5vw, 4rem);
-  align-items: start;
+.profile .section-label {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  max-width: none;
 }
 
-.profile-grid h2 {
-  margin-bottom: 1.5rem;
-}
-
-.focus-list {
-  display: grid;
-  gap: 0.9rem;
-  list-style: none;
-}
-
-.focus {
-  position: relative;
-  padding: 1.1rem 1.25rem 1.1rem 1.5rem;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  overflow: hidden;
-}
-
-.focus::before {
-  content: '';
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 5px;
-  background: var(--terra);
-}
-
-.focus-2::before {
-  background: var(--ochre);
-}
-
-.focus-3::before {
-  background: var(--moss);
-}
-
-.focus h3 {
-  margin-bottom: 0.3rem;
-}
-
-.focus p {
-  color: var(--muted);
-  font-size: 0.96rem;
-  line-height: 1.55;
-}
-
-@media (max-width: 860px) {
-  .profile-grid {
-    grid-template-columns: 1fr;
-  }
+.profile-text {
+  max-width: 62ch;
+  font-size: clamp(1.1rem, 1.8vw, 1.25rem);
+  line-height: 1.7;
+  color: var(--ink-2);
 }
 
 /* ---------- Featured: thesis ---------- */
@@ -977,7 +970,7 @@ ol {
   border: 2px dashed var(--teal);
 }
 
-.step h4 {
+.step h5 {
   margin: 0.35rem 0 0.35rem;
 }
 
@@ -1156,7 +1149,7 @@ ol {
   border-top-color: var(--moss);
 }
 
-.group h3 {
+.group h4 {
   margin-bottom: 0.75rem;
 }
 
@@ -1258,7 +1251,7 @@ ol {
   padding: 1.25rem 1.35rem 1.5rem;
 }
 
-.map-body h3 {
+.map-body h4 {
   font-family: var(--font-serif);
   font-size: 1.35rem;
   font-weight: 600;
@@ -1345,7 +1338,7 @@ ol {
   margin-bottom: 0.25rem;
 }
 
-.lab-card h3 {
+.lab-card h4 {
   margin-bottom: 0.45rem;
 }
 

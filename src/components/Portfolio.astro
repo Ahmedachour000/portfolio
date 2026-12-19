@@ -33,12 +33,11 @@ const num = (n: number) => String(n).padStart(2, '0');
   />
   <div class="container hero-grid">
     <div class="hero-text">
-      <p class="eyebrow">{t.hero.eyebrow}</p>
       <h1 id="hero-name">{site.name}</h1>
       <p class="hero-title">{t.hero.title}</p>
       <p class="hero-lead">{t.hero.lead}</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#bachelorarbeit">{t.hero.ctaProjects}</a>
+        <a class="btn btn-primary" href="#projekte">{t.hero.ctaProjects}</a>
         <a class="btn btn-ghost" href="#kontakt">{t.hero.ctaContact}</a>
         {site.showCv && (
           <a class="btn btn-ghost" href={cvHref} download={cvFile} type="application/pdf">
@@ -62,39 +61,33 @@ const num = (n: number) => String(n).padStart(2, '0');
           <img src={asset('img/ahmed-640.jpg')} alt={t.hero.photoAlt} width="640" height="640" fetchpriority="high" />
         </picture>
       </div>
-      <p class="photo-coords" aria-hidden="true">52.51° N · 13.32° E</p>
+      <p class="photo-place">
+        <span class="place">{t.hero.eyebrow}</span>
+        <span class="coords" aria-hidden="true">52.51° N · 13.32° E</span>
+      </p>
     </div>
   </div>
 </section>
 
 <!-- ================= PROFIL ================= -->
-<section id="profil" class="section" aria-labelledby="profil-h">
+<section id="profil" class="section profile" aria-labelledby="profil-h">
   <div class="container">
-    <p class="section-label"><span>{num(1)}</span>{t.profile.label}</p>
-    <div class="profile-grid">
-      <div>
-        <h2 id="profil-h">{t.profile.heading}</h2>
-        {t.profile.text.map((p) => <p class="prose">{p}</p>)}
-      </div>
-      <ul class="focus-list">
-        {t.profile.focus.map((f, i) => (
-          <li class={`focus focus-${i + 1}`}>
-            <h3>{f.title}</h3>
-            <p>{f.text}</p>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <h2 id="profil-h" class="section-label"><span>{num(1)}</span>{t.profile.label}</h2>
+    <p class="profile-text">{t.profile.text}</p>
   </div>
 </section>
 
 <Strata />
 
+<!-- ================= PROJEKTE ================= -->
+<section id="projekte" class="projects" aria-labelledby="projects-h">
+
 <!-- ================= BACHELORARBEIT ================= -->
-<section id="bachelorarbeit" class="section featured" aria-labelledby="thesis-h">
+<article id="bachelorarbeit" class="section featured project" aria-labelledby="thesis-h">
   <div class="container">
-    <p class="section-label"><span>{num(2)}</span>{t.thesis.label}</p>
-    <h2 id="thesis-h" class="thesis-title">{t.thesis.heading}</h2>
+    <h2 id="projects-h" class="projects-h"><span>{num(2)}</span>{t.projects.heading}</h2>
+    <p class="section-label"><span>2.1</span>{t.thesis.label}</p>
+    <h3 id="thesis-h" class="project-title thesis-title">{t.thesis.heading}</h3>
     <ul class="meta">
       {t.thesis.meta.map((m) => <li>{m}</li>)}
     </ul>
@@ -111,13 +104,13 @@ const num = (n: number) => String(n).padStart(2, '0');
 
     <div class="thesis-grid">
       <div>
-        <h3 class="sub-h">{t.thesis.stepsHeading}</h3>
+        <h4 class="sub-h">{t.thesis.stepsHeading}</h4>
         <ol class="steps">
           {t.thesis.steps.map((s, i) => (
             <li class="step">
               <span class="step-no" aria-hidden="true">{i + 1}</span>
               <div>
-                <h4>{s.title}</h4>
+                <h5>{s.title}</h5>
                 <p>{s.text}</p>
                 <ul class="tags">
                   {s.tools.map((tool) => <li>{tool}</li>)}
@@ -129,7 +122,7 @@ const num = (n: number) => String(n).padStart(2, '0');
       </div>
 
       <aside class="params" aria-labelledby="params-h">
-        <h3 id="params-h" class="sub-h">{t.thesis.paramsHeading}</h3>
+        <h4 id="params-h" class="sub-h">{t.thesis.paramsHeading}</h4>
         <dl>
           {t.thesis.params.map(([k, v]) => (
             <div>
@@ -141,22 +134,22 @@ const num = (n: number) => String(n).padStart(2, '0');
       </aside>
     </div>
 
-    <h3 class="sub-h figures-h">{t.thesis.figuresHeading}</h3>
+    <h4 class="sub-h figures-h">{t.thesis.figuresHeading}</h4>
     <div class="fig-grid thesis-figs">
       {t.thesis.figures.map((f, i) => (
         <Fig fig={f} group="thesis" number={`${fig} ${i + 1}`} enlarge={t.ui.enlarge} class={`tf-${i + 1}`} />
       ))}
     </div>
   </div>
-</section>
+</article>
 
 <Strata flip />
 
 <!-- ================= BAUGRUND ================= -->
-<section id="erkundung" class="section" aria-labelledby="site-h">
+<article id="erkundung" class="section project" aria-labelledby="site-h">
   <div class="container">
-    <p class="section-label"><span>{num(3)}</span>{t.site.label}</p>
-    <h2 id="site-h">{t.site.heading}</h2>
+    <p class="section-label"><span>2.2</span>{t.site.label}</p>
+    <h3 id="site-h" class="project-title">{t.site.heading}</h3>
     <ul class="meta">
       {t.site.meta.map((m) => <li>{m}</li>)}
     </ul>
@@ -165,7 +158,7 @@ const num = (n: number) => String(n).padStart(2, '0');
     <div class="groups">
       {t.site.groups.map((g) => (
         <div class="group">
-          <h3>{g.title}</h3>
+          <h4>{g.title}</h4>
           <ul>
             {g.items.map((it) => <li>{it}</li>)}
           </ul>
@@ -179,10 +172,10 @@ const num = (n: number) => String(n).padStart(2, '0');
       ))}
     </div>
   </div>
-</section>
+</article>
 
 <!-- ================= KARTIERUNG ================= -->
-<section id="kartierung" class="section section-alt" aria-labelledby="maps-h">
+<article id="kartierung" class="section section-alt project" aria-labelledby="maps-h">
   <Contours
     class="section-contours"
     seed={4661}
@@ -191,8 +184,8 @@ const num = (n: number) => String(n).padStart(2, '0');
     summits={[{ x: 1250, y: 120, rings: 16, step: 34, start: 30, stretch: 1.4 }]}
   />
   <div class="container">
-    <p class="section-label"><span>{num(4)}</span>{t.maps.label}</p>
-    <h2 id="maps-h">{t.maps.heading}</h2>
+    <p class="section-label"><span>2.3</span>{t.maps.label}</p>
+    <h3 id="maps-h" class="project-title">{t.maps.heading}</h3>
     <p class="prose lead">{t.maps.intro}</p>
 
     <ul class="maps">
@@ -200,7 +193,7 @@ const num = (n: number) => String(n).padStart(2, '0');
         <li class="map-card">
           <Fig fig={m.figure} group="maps" enlarge={t.ui.enlarge} class="map-fig" />
           <div class="map-body">
-            <h3>{m.title}</h3>
+            <h4>{m.title}</h4>
             <p class="map-meta">
               <span>{m.region}</span>
               <span>{m.year}</span>
@@ -212,13 +205,13 @@ const num = (n: number) => String(n).padStart(2, '0');
       ))}
     </ul>
   </div>
-</section>
+</article>
 
 <!-- ================= LABOR ================= -->
-<section id="labor" class="section" aria-labelledby="lab-h">
+<article id="labor" class="section project" aria-labelledby="lab-h">
   <div class="container">
-    <p class="section-label"><span>{num(5)}</span>{t.lab.label}</p>
-    <h2 id="lab-h">{t.lab.heading}</h2>
+    <p class="section-label"><span>2.4</span>{t.lab.label}</p>
+    <h3 id="lab-h" class="project-title">{t.lab.heading}</h3>
     <ul class="lab">
       {t.lab.items.map((it, i) => (
         <li class="lab-card">
@@ -243,13 +236,14 @@ const num = (n: number) => String(n).padStart(2, '0');
           </span>
           <div>
             <p class="tag-inline">{it.tag}</p>
-            <h3>{it.title}</h3>
+            <h4>{it.title}</h4>
             <p>{it.text}</p>
           </div>
         </li>
       ))}
     </ul>
   </div>
+</article>
 </section>
 
 <Strata />
@@ -257,7 +251,7 @@ const num = (n: number) => String(n).padStart(2, '0');
 <!-- ================= KENNTNISSE ================= -->
 <section id="kenntnisse" class="section" aria-labelledby="skills-h">
   <div class="container">
-    <p class="section-label"><span>{num(6)}</span>{t.skills.label}</p>
+    <p class="section-label"><span>{num(3)}</span>{t.skills.label}</p>
     <h2 id="skills-h">{t.skills.heading}</h2>
 
     <div class="skills-grid">
@@ -310,7 +304,7 @@ const num = (n: number) => String(n).padStart(2, '0');
     summits={[{ x: 200, y: 520, rings: 14, step: 30, start: 30, stretch: 1.5 }]}
   />
   <div class="container contact-inner">
-    <p class="section-label"><span>{num(7)}</span>{t.contact.label}</p>
+    <p class="section-label"><span>{num(4)}</span>{t.contact.label}</p>
     <h2 id="contact-h">{t.contact.heading}</h2>
     <p class="prose lead">{t.contact.text}</p>
 
