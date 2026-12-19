@@ -16,7 +16,7 @@ export const site = {
   showPhone: true,
 
   /**
-   * CV PDFs in /public, built from cv/lebenslauf_de.tex and cv/cv_en.tex.
+   * CV PDFs in /public, built from the Ahmedachour000/resume repository.
    * If `en` is empty, the English page links the German CV and labels it German.
    */
   cv: { de: 'Lebenslauf_Ahmed_Achour.pdf', en: 'CV_Ahmed_Achour.pdf' } as Record<'de' | 'en', string>,

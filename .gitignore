@@ -10,5 +10,3 @@ dist/
 # the cleaned, optimised copies live in public/img/.
 assets/raw/
 
-# CV build output (published copies live in public/)
-cv/*.pdf

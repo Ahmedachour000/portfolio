@@ -32,15 +32,12 @@ Every fact on the site comes from Ahmed's CV and his project reports. Keep it th
 
 ### CV download
 
-The CVs are built from LaTeX sources in `cv/` with [Tectonic](https://tectonic-typesetting.github.io):
+The CV sources live in their own repository, [Ahmedachour000/resume](https://github.com/Ahmedachour000/resume). After changing a CV there, build it with [Tectonic](https://tectonic-typesetting.github.io) and copy the PDFs into `public/`:
 
 ```bash
-cd cv
-tectonic -X compile lebenslauf_de.tex && cp lebenslauf_de.pdf ../public/Lebenslauf_Ahmed_Achour.pdf
-tectonic -X compile cv_en.tex && cp cv_en.pdf ../public/CV_Ahmed_Achour.pdf
+cp ../ahmed-resume/lebenslauf_de.pdf public/Lebenslauf_Ahmed_Achour.pdf
+cp ../ahmed-resume/cv_en.pdf public/CV_Ahmed_Achour.pdf
 ```
-
-`cv/lebenslauf_de.tex` is a copy of `resume-match/ahmed-cv/lebenslauf_de.tex` with the portfolio and LinkedIn links added to the header. `cv/cv_en.tex` is its English translation.
 
 ### Privacy
 
